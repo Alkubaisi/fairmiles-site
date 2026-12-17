@@ -632,8 +632,8 @@ select[aria-invalid=true] { border-color: var(--red) !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* real stock: Auto Trader photos are 16:9 */
-.stage { position: relative; border-radius: var(--r-lg); overflow: hidden; background: #05080f; aspect-ratio: 3 / 2; outline-offset: 3px; }
-.gallery .stage img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; display: block; }
+.g-stage { position: relative; border-radius: var(--r-lg); overflow: hidden; background: #05080f; aspect-ratio: 3 / 2; outline-offset: 3px; }
+.gallery .g-stage img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; display: block; }
 .g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(5,8,15,.62); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); transition: background .2s; }
 .g-nav:hover { background: var(--amber); color: var(--navy-950); }
 .g-nav .ico { width: 20px; height: 20px; }
