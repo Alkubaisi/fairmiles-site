@@ -101,6 +101,8 @@ ready.then(() => {
   const want = location.hash.slice(1), r = document.querySelector(`input[name=topic][value="${['buy', 'reserve', 'sell', 'finance', 'other'].includes(want) ? want : 'buy'}"]`);
   if (want === 'sell') location.replace('sell.html');   /* selling has its own full form */
   r.checked = true; topic();
+  /* a topic link clicked while already on this page (for example Finance in the footer) switches the topic too */
+  addEventListener('hashchange', () => { const h = location.hash.slice(1), x = document.querySelector(`input[name=topic][value="${h}"]`); if (h === 'sell') location.href = 'sell.html'; else if (x) { x.checked = true; topic(); $('askForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   /* arriving from "Finance this car" or "Book a test drive": pick that car in the list */
   try { const id = sessionStorage.getItem('fmmCar'); const i = CARS.findIndex(c => String(c.id) === id); if (i >= 0) $('car').selectedIndex = i + 1; sessionStorage.removeItem('fmmCar'); } catch (e) {}
   reveal();
