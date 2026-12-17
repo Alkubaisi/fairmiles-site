@@ -95,8 +95,8 @@ ready.then(() => {
     e.preventDefault();
     const ok = [need($('wName'), 'wNameErr', v => v.length > 1, 'Enter your name.'), need($('wPhone'), 'wPhoneErr', v => /^[\d +()]{10,}$/.test(v), 'Enter a phone number we can reach you on.'), need($('wEmail'), 'wEmailErr', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'Enter your email address.')].every(Boolean);
     if (!ok) { $('wantMsg').textContent = ''; $('wantForm').querySelector('[aria-invalid=true]').focus(); return; }
-    deliver($('wantForm'), $('wantMsg'), { type: 'vehicle', name: $('wName').value, phone: $('wPhone').value.trim(), email: $('wEmail').value.trim(),
-      lines: ['Wants to hear first about a matching Mini', `Shape: ${$('wShape').value || 'Any'}`, `Budget up to: ${$('wMax').value || 'Any price'}`, `Gearbox: ${$('wGear').value}`, $('wNote').value.trim() && `Notes: ${$('wNote').value.trim()}`] },
+    deliver($('wantForm'), $('wantMsg'), { topic: 'wanted', name: $('wName').value, phone: $('wPhone').value.trim(), email: $('wEmail').value.trim(), reply: 'call',
+      rows: [['Shape', $('wShape').value || 'Any'], ['Budget up to', $('wMax').value || 'Any price'], ['Gearbox', $('wGear').value], ['Anything else', $('wNote').value.trim()]] },
       'Thank you. We will tell you first when a matching Mini arrives.');
   });
 

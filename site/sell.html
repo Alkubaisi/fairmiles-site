@@ -151,12 +151,14 @@ ready.then(() => {
     const ok = checks.every(Boolean);
     if (!ok) { $('sfMsg').textContent = ''; $('sellFull').querySelector('[aria-invalid=true]').focus(); return; }
     const val = id => $(id) ? $(id).value.trim() : '', px = picked('deal') === 'px';
-    deliver($('sellFull'), $('sfMsg'), { type: 'part-exchange', name: val('nm'), phone: val('ph'), email: val('em'),
-      lines: [px ? 'Wants to part-exchange a Mini' : 'Wants to sell a Mini', `Registration: ${val('reg').toUpperCase()}`, `Mileage: ${val('mil')}`, `Model: ${val('model')}`, `Shape: ${val('shape')}`, `Year: ${val('year')}`,
-        ...[...$('sellFull').querySelectorAll('fieldset.grp select, fieldset.grp input:not([type=radio]), fieldset.grp textarea')].filter(el => !['reg', 'mil', 'model', 'shape', 'year', 'nm', 'ph', 'em', 'pxCar'].includes(el.id) && el.value.trim() && !el.closest('[hidden]'))
-          .map(el => `${(el.labels[0] ? el.labels[0].textContent : el.id).replace(/\s*\(optional.*$/, '').trim()}: ${el.value.trim()}`),
-        ...[...$('sellFull').querySelectorAll('fieldset.grp input[type=radio]:checked')].filter(el => !['deal', 'reply'].includes(el.name)).map(el => `${el.closest('fieldset').querySelector('legend').textContent.trim()}: ${el.nextElementSibling.textContent.trim()}`),
-        px && val('pxCar') && `Interested in: ${val('pxCar')}`, `Reply by: ${picked('reply')}`] },
+    const label = el => (el.labels && el.labels[0] ? el.labels[0].textContent : el.id).replace(/\s*\(optional.*$/, '').trim();
+    const others = [...$('sellFull').querySelectorAll('fieldset.grp select, fieldset.grp input:not([type=radio]), fieldset.grp textarea')]
+      .filter(el => !['reg', 'mil', 'model', 'shape', 'year', 'nm', 'ph', 'em', 'pxCar'].includes(el.id) && el.value.trim() && !el.closest('[hidden]')).map(el => [label(el), el.value.trim()]);
+    const radios = [...$('sellFull').querySelectorAll('fieldset.grp input[type=radio]:checked')].filter(el => !['deal', 'reply'].includes(el.name))
+      .map(el => [el.closest('fieldset').querySelector('legend').textContent.trim(), el.nextElementSibling.textContent.trim()]);
+    deliver($('sellFull'), $('sfMsg'), { topic: 'sell', name: val('nm'), phone: val('ph'), email: val('em'), reply: picked('reply'),
+      rows: [['Wants to', px ? 'Part-exchange for one of ours' : 'Sell it to us'], ...(px && val('pxCar') ? [['Interested in', val('pxCar')]] : []), ['Registration', val('reg').toUpperCase()], ['Mileage', val('mil')],
+        ['Model', val('model')], ['Shape', val('shape')], ['Year', val('year')], ...others, ...radios] },
       'Thank you. We have your details and will reply with a price.').then(deal);
   });
   reveal();

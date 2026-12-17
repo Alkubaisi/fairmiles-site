@@ -51,15 +51,21 @@ const TEL = 'tel:' + PHONE.replace(/\s/g, '');
    (https://buy.stripe.com/...) and the reserve form sends the buyer there to pay, with the car's id as client_reference_id. */
 const RESERVE = { fee: 250, stripeLink: '' };
 /* where "Reserve this Mini" goes: straight to Stripe once the link is set; until then, a page that shows the payment step */
-/* Enquiry forms. They post to the same /api/contact service the Forest Gate Motors site uses, with the same fields.
-   The web server for this site must pass /api/ to that service (see DEPLOY.txt). */
-const FORM_API = '/api/contact';
-const sendEnquiry = ({ type, name, phone, email, lines }) => {
-  const [first, ...rest] = name.trim().split(/\s+/);
-  return fetch(FORM_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ firstName: first, lastName: rest.join(' ') || '-', email, phone, enquiryType: type,
-      message: ['[Fair Miles Motors website]', ...lines.filter(Boolean)].join('\n') }) })
-    .then(r => { if (!r.ok) throw new Error('Server error ' + r.status); });
+/* Enquiry forms. Every form posts its details to /api/fairmiles-enquiry on the server, which emails them in the
+   Fair Miles design. If that service is not there yet (404), the same details go to the older /api/contact as plain text. */
+const FORM_API = '/api/fairmiles-enquiry', FORM_API_OLD = '/api/contact';
+const OLD_TYPE = { buy: 'vehicle', reserve: 'vehicle', finance: 'finance', sell: 'part-exchange', wanted: 'vehicle', other: 'general' };
+/* how a car is described in an enquiry email */
+const carInfo = c => c && { title: `${c.year} ${name(c)} ${c.type}`, sub: [c.colour, c.engine, c.fuel, c.gear, `${num(c.miles)} miles`].filter(Boolean).join(' · '), price: gbp(c.price), url: new URL(`car.html?id=${c.id}`, location.href).href };
+const sendEnquiry = async d => {
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let r = await post(FORM_API, { topic: d.topic, name: d.name.trim(), phone: d.phone, email: d.email, reply: d.reply, car: d.car || null, rows: d.rows || [], message: d.message || '' });
+  if (r.status === 404 || r.status === 405) {
+    const [first, ...rest] = d.name.trim().split(/\s+/);
+    r = await post(FORM_API_OLD, { firstName: first, lastName: rest.join(' ') || '-', email: d.email, phone: d.phone, enquiryType: OLD_TYPE[d.topic] || 'general',
+      message: ['[Fair Miles Motors website]', `Topic: ${d.topic}`, d.car && `Mini: ${d.car.title} (${d.car.price})`, ...(d.rows || []).map(([k, v]) => v && `${k}: ${v}`), d.reply && `Reply by: ${d.reply}`, d.message && `Message: ${d.message}`].filter(Boolean).join('\n') });
+  }
+  if (!r.ok) throw new Error('Server error ' + r.status);
 };
 /* sends a form, shows the result in msgEl, and resolves true when it was delivered */
 const deliver = (form, msgEl, data, okText) => {

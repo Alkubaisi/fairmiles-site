@@ -90,10 +90,9 @@ ready.then(() => {
     ];
     const ok = checks.every(Boolean);
     if (!ok) { $('askMsg').textContent = ''; $('askForm').querySelector('[aria-invalid=true]').focus(); return; }
-    const t = picked('topic'), car = res ? CARS[$('car').selectedIndex - 1] : null, showsCar = !$('carField').hidden && $('car').value;
-    const data = { type: { buy: 'vehicle', reserve: 'vehicle', finance: 'finance', sell: 'part-exchange', other: 'general' }[t], name: $('nm').value, phone: $('ph').value.trim(), email: $('em').value.trim(),
-      lines: [`Topic: ${document.querySelector('input[name=topic]:checked + span').textContent}`, showsCar && `Mini: ${$('car').value}`, res && `Wants to reserve with a ${gbp(RESERVE.fee)} deposit`,
-        `Reply by: ${picked('reply')}`, $('msg').value.trim() && `Message: ${$('msg').value.trim()}`] };
+    const t = picked('topic'), chosen = !$('carField').hidden && $('car').selectedIndex > 0 ? CARS[$('car').selectedIndex - 1] : null, car = res ? chosen : null;
+    const data = { topic: t, name: $('nm').value, phone: $('ph').value.trim(), email: $('em').value.trim(), reply: picked('reply'), car: carInfo(chosen), message: $('msg').value.trim(),
+      rows: res ? [['Deposit', gbp(RESERVE.fee)], ['Left to pay on collection', gbp(chosen.price - RESERVE.fee)], ['Payment', RESERVE.stripeLink ? 'Sent to Stripe to pay by card' : 'Card payment is not switched on: call them to take the deposit']] : [] };
     deliver($('askForm'), $('askMsg'), data, res ? 'Thank you. Taking you to the payment step…' : 'Thank you. Your message is sent and we will get back to you the same working day.')
       .then(sent => { if (sent) { if (car) location.href = reserveHref(car); else { r.checked = true; topic(); } } });
   });
