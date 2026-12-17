@@ -34,14 +34,14 @@ const ready = loadStock().catch(() => { CARS = []; SOLD = []; });
 /* shown in place of a car page when there is no such car */
 const noCar = () => `<div class="empty" style="margin:80px 0"><b>We could not find that Mini.</b><span>It may have been sold, or our stock list could not be loaded. Please call us on ${PHONE}.</span><div class="empty-btns"><a class="btn btn-amber" href="stock.html">See our Minis</a></div></div>`;
 
-/* the six kinds of Mini we sell, with a plain description of each */
+/* the six kinds of Mini we sell, with a plain description of each. img is the category picture (an illustration, not a car in stock) */
 const TYPES = [
-  { k: 'Hatch 3-door', short: 'Hatch', line: 'The original shape', about: 'The shape everyone pictures. Short, low and wide, which is where the go-kart feel comes from. Best when the back seats are for occasional use.' },
-  { k: 'Hatch 5-door', short: '5-door', line: 'Two more doors', about: 'The same car with two extra doors and a longer body, so adults fit in the back and the boot is bigger.' },
-  { k: 'Convertible', short: 'Convertible', line: 'Roof down', about: 'Four seats and a fabric roof that folds away electrically. It can also slide part-way back like a sunroof.' },
-  { k: 'Clubman', short: 'Clubman', line: 'The estate', about: 'The Mini estate, with split rear doors that open sideways. The most boot space of the low Minis.' },
-  { k: 'Countryman', short: 'Countryman', line: 'The big one', about: 'The biggest Mini: a raised family car with five proper seats, sold with front-wheel or ALL4 four-wheel drive.' },
-  { k: 'Electric', short: 'Electric', line: 'No petrol at all', about: 'Battery power only. Quick off the line, quiet, and at its best in town and on short commutes.' },
+  { k: 'Hatch 3-door', img: 'assets/mini/type-hatch.jpg', short: 'Hatch', line: 'The original shape', about: 'The shape everyone pictures. Short, low and wide, which is where the go-kart feel comes from. Best when the back seats are for occasional use.' },
+  { k: 'Hatch 5-door', img: 'assets/mini/type-5door.jpg', short: '5-door', line: 'Two more doors', about: 'The same car with two extra doors and a longer body, so adults fit in the back and the boot is bigger.' },
+  { k: 'Convertible', img: 'assets/mini/type-convertible.jpg', short: 'Convertible', line: 'Roof down', about: 'Four seats and a fabric roof that folds away electrically. It can also slide part-way back like a sunroof.' },
+  { k: 'Clubman', img: 'assets/mini/type-clubman.jpg', short: 'Clubman', line: 'The estate', about: 'The Mini estate, with split rear doors that open sideways. The most boot space of the low Minis.' },
+  { k: 'Countryman', img: 'assets/mini/type-countryman.jpg', short: 'Countryman', line: 'The big one', about: 'The biggest Mini: a raised family car with five proper seats, sold with front-wheel or ALL4 four-wheel drive.' },
+  { k: 'Electric', img: 'assets/mini/type-electric.jpg', short: 'Electric', line: 'No petrol at all', about: 'Battery power only. Quick off the line, quiet, and at its best in town and on short commutes.' },
 ];
 
 const PHONE = '07747 733 410';

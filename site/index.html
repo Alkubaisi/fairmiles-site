@@ -196,7 +196,7 @@ ready.then(() => {
   $('tiles').innerHTML = TYPES.map(t => {
     const cars = CARS.filter(c => c.type === t.k); if (!cars.length) return '';
     const c = cars.find(x => x.images.length) || cars[0];
-    return `<a class="tile rv" href="stock.html?type=${encodeURIComponent(t.k)}"><img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450" loading="lazy">
+    return `<a class="tile rv" href="stock.html?type=${encodeURIComponent(t.k)}"><img src="${t.img}" alt="" width="720" height="540" loading="lazy">
       <div><small>${t.line}</small><b>${t.short}${arrow}</b><span>${cars.length} in stock · from ${gbp(Math.min(...cars.map(x => x.price)))}</span></div></a>`;
   }).join('');
   $('latest').innerHTML = CARS.slice(0, 6).map(card).join('');
@@ -215,11 +215,11 @@ ready.then(() => {
     const best = ranked[0], link = (x, m) => `stock.html?type=${encodeURIComponent(x.t.k)}${m ? '&max=' + m : ''}`;
     if (best.cars.length) {   /* the shape that fits is in stock within budget */
       const c = cheapest(best.cars);
-      $('quizOut').innerHTML = `<img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
+      $('quizOut').innerHTML = `<img src="${best.t.img}" alt="" width="720" height="540"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
         <a class="btn btn-amber" href="${link(best, max)}">See ${best.cars.length} in stock from ${gbp(c.price)} ${arrow}</a>`;
     } else {                  /* it fits, but nothing at that budget: say so, and offer the closest shape that is */
       const c = cheapest(best.all), alt2 = ranked.find(x => x.cars.length);
-      $('quizOut').innerHTML = `<img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
+      $('quizOut').innerHTML = `<img src="${best.t.img}" alt="" width="720" height="540"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
         <p class="over">Ours start at ${gbp(c.price)}, which is over your ${gbp(max)} budget.${alt2 ? ` Within budget, the closest is the <a href="${link(alt2, max)}">${alt2.t.short}, from ${gbp(cheapest(alt2.cars).price)}</a>.` : ''} Or <a href="stock.html#wanted">tell us to call you when one comes in</a>.</p>
         <a class="btn btn-amber" href="${link(best)}">See the ${best.t.short} from ${gbp(c.price)} ${arrow}</a>`;
     }
