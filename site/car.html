@@ -40,8 +40,10 @@ ready.then(() => {
   $('main').innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb" style="margin:28px 0 0"><a href="index.html">Home</a> / <a href="stock.html">Our Minis</a> / ${esc(name(c))}</nav>
     <div class="car-top">
-      <figure class="gallery">${pic(c, true).replace('<img ', '<img id="gMain" ')}
-        ${c.images.length > 1 ? `<div class="thumbs" role="group" aria-label="Photos of this Mini">${c.images.slice(0, 40).map((u, i) => `<button type="button" data-u="${esc(u)}" aria-label="Photo ${i + 1}" aria-pressed="${i === 0}"><img src="${esc(photo(u, 'w300'))}" alt="" width="300" height="168" loading="lazy"></button>`).join('')}</div>` : ''}</figure>
+      <figure class="gallery">
+        <div class="stage" id="stage">${pic(c, true).replace('<img ', '<img id="gMain" ')}
+          ${c.images.length > 1 ? `<button class="g-nav g-prev" type="button" id="gPrev" aria-label="Previous photo">${icon('back')}</button><button class="g-nav g-next" type="button" id="gNext" aria-label="Next photo">${icon('arrow')}</button><span class="g-count" id="gCount" aria-live="polite">1 / ${c.images.length}</span>` : ''}</div>
+        ${c.images.length > 1 ? `<div class="thumbs" id="thumbs" role="group" aria-label="Photos of this Mini">${c.images.map((u, i) => `<button type="button" aria-label="Photo ${i + 1} of ${c.images.length}" aria-pressed="${i === 0}"><img src="${esc(photo(u, 'w300'))}" alt="" width="300" height="200" loading="lazy"></button>`).join('')}</div>` : ''}</figure>
       <div class="buy">
         <div class="eyebrow">${esc(c.type)} · ${c.year}</div>
         <h1>${esc(name(c))}</h1>
@@ -67,12 +69,24 @@ ready.then(() => {
   document.body.classList.add('has-mbar');
   $('mbar').querySelector('.main').addEventListener('click', () => { try { sessionStorage.setItem('fmmCar', c.id); } catch (e) {} });
   /* gallery: a thumbnail swaps the big photo */
-  const th = document.querySelector('.thumbs');
-  if (th) th.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $('gMain').src = photo(b.dataset.u, 'w1200');
-    document.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  });
+  /* gallery: arrows, arrow keys, a swipe or a thumbnail change the big photo; the whole photo is shown, never cropped */
+  const th = $('thumbs');
+  if (th) {
+    let at = 0; const n = c.images.length, btns = [...th.children];
+    const show = (i, move) => {
+      at = (i + n) % n; $('gMain').src = photo(c.images[at], 'w1200'); $('gCount').textContent = `${at + 1} / ${n}`;
+      btns.forEach((x, k) => x.setAttribute('aria-pressed', k === at));
+      if (move) th.scrollTo({ left: btns[at].offsetLeft - (th.clientWidth - btns[at].offsetWidth) / 2, behavior: 'smooth' });
+      new Image().src = photo(c.images[(at + 1) % n], 'w1200');   /* have the next photo ready */
+    };
+    th.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(btns.indexOf(b), true); });
+    $('gPrev').addEventListener('click', () => show(at - 1, true)); $('gNext').addEventListener('click', () => show(at + 1, true));
+    $('stage').tabIndex = 0;
+    $('stage').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1, true); if (e.key === 'ArrowRight') show(at + 1, true); });
+    let x0 = null;
+    $('stage').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $('stage').addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) show(at + (d < 0 ? 1 : -1), true); }, { passive: true });
+  }
   /* remember which Mini this is, so the contact form can pick it in its list */
   document.querySelectorAll('.btns a').forEach(b => b.addEventListener('click', () => { try { sessionStorage.setItem('fmmCar', c.id); } catch (e) {} }));
   reveal();

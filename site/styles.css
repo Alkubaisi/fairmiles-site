@@ -534,7 +534,7 @@ select[aria-invalid=true] { border-color: var(--red) !important; }
 .empty b { color: #fff; font-size: 22px; }
 
 /* ---------- car page ---------- */
-.car-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding: 24px 0 var(--section); align-items: center; }
+.car-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding: 24px 0 var(--section); align-items: start; }
 .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
 .gallery figcaption { font: var(--small); color: var(--on-dark-2); margin-top: 10px; }
 .buy h1 { font: 800 clamp(40px, 5vw, 76px)/.9 Outfit, sans-serif; }
@@ -632,9 +632,20 @@ select[aria-invalid=true] { border-color: var(--red) !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* real stock: Auto Trader photos are 16:9 */
-.gallery #gMain { aspect-ratio: 16 / 9; }
-.thumbs { grid-auto-columns: 96px; scrollbar-width: thin; }
-.thumbs img { aspect-ratio: 16 / 9; border-radius: 8px; }
+.stage { position: relative; border-radius: var(--r-lg); overflow: hidden; background: #05080f; aspect-ratio: 3 / 2; outline-offset: 3px; }
+.gallery .stage img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; display: block; }
+.g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(5,8,15,.62); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); transition: background .2s; }
+.g-nav:hover { background: var(--amber); color: var(--navy-950); }
+.g-nav .ico { width: 20px; height: 20px; }
+.g-prev { left: 12px; } .g-next { right: 12px; }
+.g-count { position: absolute; right: 12px; top: 12px; background: rgba(5,8,15,.62); color: #fff; font: 600 13px/1 Outfit, sans-serif; padding: 8px 11px; border-radius: 999px; backdrop-filter: blur(6px); font-variant-numeric: tabular-nums; }
+.thumbs { display: flex; gap: 8px; margin-top: 10px; padding: 3px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs button { flex: 0 0 96px; padding: 0; border: 0; background: none; cursor: pointer; scroll-snap-align: start; display: block; }
+.gallery .thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; display: block; opacity: .55; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .2s; }
+.thumbs button:hover img { opacity: 1; }
+.gallery .thumbs button[aria-pressed=true] img { opacity: 1; outline-color: var(--amber); }
+@media (max-width: 620px) { .thumbs button { flex-basis: 72px; } .g-nav { width: 38px; height: 38px; } }
 .nopic { display: grid; place-items: center; width: 100%; height: 100%; min-height: 160px; color: var(--on-dark-2); font: 600 14px/1 Outfit, sans-serif; background: var(--navy-800); }
 .about-car { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; padding: 56px 0; border-top: 1px solid rgba(255,255,255,.12); }
 .about-car h2 { font-size: clamp(22px, 2.4vw, 30px); margin: 8px 0 16px; }
