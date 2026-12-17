@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two Minis | Fair Miles Motors</title>
+<meta name="description" content="Put two of our Minis side by side: price, mileage, engine, what our workshop did and what each comes with.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Compare two Minis | Fair Miles Motors">
+<meta property="og:description" content="Two Minis, side by side.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="stylesheet" href="styles.css"><script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<section class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="stock.html">Our Minis</a> / Compare</nav>
+  <h1>Side by side.</h1>
+  <p class="lead">Two Minis, the same facts for each. Change either one with the lists below.</p>
+</div></section>
+<div class="wrap vs-wrap">
+  <div class="vs" id="vs"></div>
+</div>
+</main>
+<div id="bottom"></div>
+<script>
+ready.then(() => {
+  mount('stock');
+  const $ = id => document.getElementById(id);
+  const ids = (new URLSearchParams(location.search).get('ids') || '').split(',').map(Number).filter(i => CARS.some(c => c.id === i));
+  if (CARS.length < 2) { $('vs').innerHTML = noCar(); reveal(); return; }
+  let a = ids[0] || CARS[0].id, b = ids[1] && ids[1] !== a ? ids[1] : CARS.find(c => c.id !== a).id;
+  const opts = sel => CARS.map(c => `<option value="${c.id}"${c.id === sel ? ' selected' : ''}>${esc(tag(c))} (${gbp(c.price)})</option>`).join('');
+  const li = x => x.map(t => `<li>${icon('tick')}${esc(t)}</li>`).join('');
+  const render = () => {
+    const A = CARS.find(c => c.id === a), B = CARS.find(c => c.id === b);
+    /* a small "better" mark on the lower price, lower mileage, newer year and fewer owners */
+    const win = (x, y, lower) => x === y ? ['', ''] : ((x < y) === lower ? [' class="win"', ''] : ['', ' class="win"']);
+    const row = (label, va, vb, w = ['', '']) => `<div class="vs-row"><span class="vs-l">${label}</span><span${w[0]}>${va}</span><span${w[1]}>${vb}</span></div>`;
+    const head = (c, k) => `<div class="vs-car"><select id="pick${k}" aria-label="${k === 'A' ? 'First' : 'Second'} Mini">${opts(c.id)}</select>
+      <a href="car.html?id=${c.id}">${pic(c)}</a><h2>${esc(name(c))}</h2><p>${c.year} · ${esc(c.type)}</p><b>${gbp(c.price)}</b></div>`;
+    $('vs').innerHTML = `<div class="vs-heads">${head(A, 'A')}${head(B, 'B')}</div>
+      ${row('Price', gbp(A.price), gbp(B.price), win(A.price, B.price, true))}
+      ${row('Mileage', num(A.miles), num(B.miles), win(A.miles, B.miles, true))}
+      ${row('Year', A.year, B.year, win(A.year, B.year, false))}
+      ${row('Shape', esc(A.type), esc(B.type))}${A.colour || B.colour ? row('Colour', esc(A.colour || '-'), esc(B.colour || '-')) : ''}${row('Engine', esc(A.engine), esc(B.engine))}
+      ${row('Fuel', esc(A.fuel), esc(B.fuel))}${row('Gearbox', esc(A.gear), esc(B.gear))}
+      ${row('Warranty', '3 months', '3 months')}
+      <div class="vs-row vs-end"><span class="vs-l"></span><span><a class="btn btn-amber" href="car.html?id=${A.id}">View this Mini</a></span><span><a class="btn btn-amber" href="car.html?id=${B.id}">View this Mini</a></span></div>
+      <p class="vs-key"><i></i>The amber mark shows the lower price, lower mileage or newer year.</p>`;
+    $('pickA').addEventListener('change', e => { a = +e.target.value; if (a === b) b = CARS.find(c => c.id !== a).id; render(); });
+    $('pickB').addEventListener('change', e => { b = +e.target.value; if (a === b) a = CARS.find(c => c.id !== b).id; render(); });
+    history.replaceState(null, '', `compare.html?ids=${a},${b}`);
+  };
+  render(); reveal();
+});
+</script>
+</body>
+</html>

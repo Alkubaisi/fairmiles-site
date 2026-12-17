@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell your Mini | Fair Miles Motors</title>
+<meta name="description" content="Sell your Mini to Fair Miles Motors, independent Mini specialists in Wembley, London. Tell us about your car and we'll come back with a price.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Sell your Mini | Fair Miles Motors">
+<meta property="og:description" content="Minis are all we buy. Tell us about yours and we'll come back with a price.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="stylesheet" href="styles.css"><script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<section class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Sell your Mini</nav>
+  <h1>Sell your Mini.</h1>
+  <p class="lead">Minis are all we buy, so we know what yours is worth. Tell us about it below and we'll come back with a price.</p>
+</div></section>
+
+<section class="section cream contact-sec"><div class="wrap contact">
+  <form class="ask sellfull rv" id="sellFull" aria-labelledby="sfTitle" novalidate>
+    <div><h2 id="sfTitle">About your Mini</h2><p class="ask-sub">The more you tell us, the closer our first price will be. Fields marked optional can be left empty.</p></div>
+
+    <fieldset class="grp"><legend><b>1</b>The car</legend>
+      <div class="two">
+        <div class="field"><label for="reg">Registration</label><input id="reg" class="plate" placeholder="AB12 CDE" autocomplete="off" aria-describedby="regErr"><span class="err" id="regErr"></span></div>
+        <div class="field"><label for="mil">Current mileage</label><input id="mil" inputmode="numeric" placeholder="e.g. 42,000" aria-describedby="milErr"><span class="err" id="milErr"></span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="model">Model</label><select id="model" aria-describedby="modelErr"><option value="">Choose</option><option>One</option><option>Cooper</option><option>Cooper S</option><option>Cooper D or SD</option><option>John Cooper Works</option><option>Electric (Cooper SE)</option><option>Plug-in hybrid (Cooper S E)</option><option>Not sure</option></select><span class="err" id="modelErr"></span></div>
+        <div class="field"><label for="shape">Shape</label><select id="shape" aria-describedby="shapeErr"><option value="">Choose</option></select><span class="err" id="shapeErr"></span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="year">Year first registered</label><select id="year" aria-describedby="yearErr"><option value="">Choose</option></select><span class="err" id="yearErr"></span></div>
+        <div class="field"><label for="colour">Colour</label><input id="colour" placeholder="e.g. Chili Red, white roof"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fuel">Fuel</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>Plug-in hybrid</option><option>Electric</option></select></div>
+        <div class="field"><label for="gear">Gearbox</label><select id="gear"><option>Manual</option><option>Automatic</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="owners">Owners, including you</label><select id="owners"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option><option>Not sure</option></select></div>
+        <div class="field"><label for="mot">MOT runs until <small>(optional)</small></label><input id="mot" type="month"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="grp"><legend><b>2</b>History and condition</legend>
+      <fieldset class="chips small"><legend>Service history</legend>
+        <label><input type="radio" name="svc" value="Full" checked><span>Full</span></label>
+        <label><input type="radio" name="svc" value="Part"><span>Part</span></label>
+        <label><input type="radio" name="svc" value="None"><span>None</span></label>
+        <label><input type="radio" name="svc" value="Not sure"><span>Not sure</span></label>
+      </fieldset>
+      <fieldset class="chips small"><legend>Overall condition</legend>
+        <label><input type="radio" name="cond" value="Excellent"><span>Excellent</span></label>
+        <label><input type="radio" name="cond" value="Good" checked><span>Good</span></label>
+        <label><input type="radio" name="cond" value="Fair"><span>Fair</span></label>
+        <label><input type="radio" name="cond" value="Needs work"><span>Needs work</span></label>
+      </fieldset>
+      <div class="two">
+        <fieldset class="chips small"><legend>Number of keys</legend>
+          <label><input type="radio" name="keys" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="keys" value="1"><span>1</span></label>
+        </fieldset>
+        <fieldset class="chips small"><legend>Ever been in an accident or written off?</legend>
+          <label><input type="radio" name="acc" value="No" checked><span>No</span></label>
+          <label><input type="radio" name="acc" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="acc" value="Not sure"><span>Not sure</span></label>
+        </fieldset>
+      </div>
+      <fieldset class="chips small"><legend>Is there finance still owed on it?</legend>
+        <label><input type="radio" name="fin" value="No" checked><span>No</span></label>
+        <label><input type="radio" name="fin" value="Yes"><span>Yes</span></label>
+      </fieldset>
+      <div class="field"><label for="faults">Any faults, damage or warning lights? <small>(optional)</small></label><textarea id="faults" rows="3" placeholder="e.g. scuff on the rear bumper, engine light came on last week"></textarea></div>
+      <div class="field"><label for="extras">Extras or modifications <small>(optional)</small></label><textarea id="extras" rows="2" placeholder="e.g. panoramic roof, Harman Kardon, aftermarket exhaust"></textarea></div>
+    </fieldset>
+
+    <fieldset class="grp"><legend><b>3</b>The sale</legend>
+      <fieldset class="chips small"><legend>What would you like to do?</legend>
+        <label><input type="radio" name="deal" value="sell" checked><span>Sell it to you</span></label>
+        <label><input type="radio" name="deal" value="px"><span>Part-exchange for one of yours</span></label>
+      </fieldset>
+      <div class="field" id="pxField" hidden><label for="pxCar">Which Mini are you interested in? <small>(optional)</small></label><select id="pxCar"><option value="">Not sure yet</option></select></div>
+      <div class="two">
+        <div class="field"><label for="price">Price you have in mind <small>(optional)</small></label><input id="price" inputmode="numeric" placeholder="£"></div>
+        <div class="field"><label for="when">When do you want to sell?</label><select id="when"><option>As soon as possible</option><option>Within a month</option><option>Just getting a price</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="grp"><legend><b>4</b>You</legend>
+      <div class="two"><div class="field"><label for="nm">Name</label><input id="nm" autocomplete="name" aria-describedby="nmErr"><span class="err" id="nmErr"></span></div><div class="field"><label for="ph">Phone</label><input id="ph" autocomplete="tel" inputmode="tel" aria-describedby="phErr"><span class="err" id="phErr"></span></div></div>
+      <div class="two"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" aria-describedby="emErr"><span class="err" id="emErr"></span></div><div class="field"><label for="pc">Postcode <small>(optional)</small></label><input id="pc" autocomplete="postal-code" placeholder="e.g. E7 0XX"></div></div>
+      <fieldset class="chips small"><legend>How should we reply?</legend>
+        <label><input type="radio" name="reply" value="call" checked><span>Call me</span></label>
+        <label><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label>
+        <label><input type="radio" name="reply" value="email"><span>Email</span></label>
+      </fieldset>
+    </fieldset>
+
+    <div class="ask-foot"><button class="btn btn-amber" type="submit">Get my price <span id="a5"></span></button><small>We only use your details to price your Mini and reply to you.</small></div>
+    <p class="ok" id="sfMsg" role="status"></p>
+  </form>
+
+  <aside class="rv sell-side" aria-label="How selling works">
+    <div class="eyebrow">How it works</div>
+    <ol class="steps">
+      <li><div><h3>Tell us about your Mini</h3><p>Fill in the form. It takes about three minutes.</p></div></li>
+      <li><div><h3>We come back with a price</h3><p>One of us looks at the details and gets in touch.</p></div></li>
+      <li><div><h3>Bring it in</h3><p>We look the car over, check the paperwork and confirm the price with you.</p></div></li>
+    </ol>
+    <p class="side-note">Have these to hand: the V5C logbook, the service book or invoices, the MOT certificate and both keys.</p>
+    <p class="side-call">Rather talk it through? <a id="telLink" href="tel:02000000000"><span id="telTxt"></span></a></p>
+  </aside>
+</div></section>
+</main>
+<div id="bottom"></div>
+
+<script>
+ready.then(() => {
+  mount('sell');
+  const $ = id => document.getElementById(id);
+  $('a5').outerHTML = arrow; $('telTxt').textContent = PHONE; $('telLink').href = TEL;
+  $('shape').insertAdjacentHTML('beforeend', TYPES.filter(t => t.k !== 'Electric').map(t => `<option>${t.k}</option>`).join('') + '<option>Coupé or Roadster</option><option>Paceman</option><option>Not sure</option>');
+  const y = new Date().getFullYear(); $('year').insertAdjacentHTML('beforeend', Array.from({ length: y - 2000 }, (_, i) => `<option>${y - i}</option>`).join('') + '<option>2001 or older</option>');
+  $('pxCar').insertAdjacentHTML('beforeend', CARS.map(c => `<option>${esc(tag(c))} (${gbp(c.price)})</option>`).join(''));
+  const picked = n => document.querySelector(`input[name=${n}]:checked`).value;
+  const deal = () => { $('pxField').hidden = picked('deal') !== 'px'; };
+  document.querySelectorAll('input[name=deal]').forEach(r => r.addEventListener('change', deal)); deal();
+  /* arriving from the home page with the reg and mileage already typed */
+  const q = new URLSearchParams(location.search); if (q.get('reg')) $('reg').value = q.get('reg').slice(0, 8).toUpperCase(); if (q.get('miles')) $('mil').value = q.get('miles').replace(/[^\d,]/g, '').slice(0, 7);
+
+  const need = (input, errId, ok, text) => { const bad = !ok(input.value.trim()); input.setAttribute('aria-invalid', bad); $(errId).textContent = bad ? text : ''; return !bad; };
+  $('sellFull').addEventListener('submit', e => {
+    e.preventDefault();
+    const wantsEmail = picked('reply') === 'email', mail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    const checks = [
+      need($('reg'), 'regErr', v => /^[A-Za-z0-9 ]{2,8}$/.test(v), 'Enter your registration, for example AB12 CDE.'),
+      need($('mil'), 'milErr', v => /^\d[\d,]*$/.test(v), 'Enter the mileage in numbers, for example 42000.'),
+      need($('model'), 'modelErr', v => v, 'Choose the model, or "Not sure".'),
+      need($('shape'), 'shapeErr', v => v, 'Choose the shape, or "Not sure".'),
+      need($('year'), 'yearErr', v => v, 'Choose the year.'),
+      need($('nm'), 'nmErr', v => v.length > 1, 'Enter your name.'),
+      need($('ph'), 'phErr', v => /^[\d +()]{10,}$/.test(v), 'Enter a phone number we can reach you on.'),
+      need($('em'), 'emErr', mail, 'Enter your email address.'),
+    ];
+    const ok = checks.every(Boolean);
+    if (!ok) { $('sfMsg').textContent = ''; $('sellFull').querySelector('[aria-invalid=true]').focus(); return; }
+    const val = id => $(id) ? $(id).value.trim() : '', px = picked('deal') === 'px';
+    deliver($('sellFull'), $('sfMsg'), { type: 'part-exchange', name: val('nm'), phone: val('ph'), email: val('em'),
+      lines: [px ? 'Wants to part-exchange a Mini' : 'Wants to sell a Mini', `Registration: ${val('reg').toUpperCase()}`, `Mileage: ${val('mil')}`, `Model: ${val('model')}`, `Shape: ${val('shape')}`, `Year: ${val('year')}`,
+        ...[...$('sellFull').querySelectorAll('fieldset.grp select, fieldset.grp input:not([type=radio]), fieldset.grp textarea')].filter(el => !['reg', 'mil', 'model', 'shape', 'year', 'nm', 'ph', 'em', 'pxCar'].includes(el.id) && el.value.trim() && !el.closest('[hidden]'))
+          .map(el => `${(el.labels[0] ? el.labels[0].textContent : el.id).replace(/\s*\(optional.*$/, '').trim()}: ${el.value.trim()}`),
+        ...[...$('sellFull').querySelectorAll('fieldset.grp input[type=radio]:checked')].filter(el => !['deal', 'reply'].includes(el.name)).map(el => `${el.closest('fieldset').querySelector('legend').textContent.trim()}: ${el.nextElementSibling.textContent.trim()}`),
+        px && val('pxCar') && `Interested in: ${val('pxCar')}`, `Reply by: ${picked('reply')}`] },
+      'Thank you. We have your details and will reply with a price.').then(deal);
+  });
+  reveal();
+});
+</script>
+</body>
+</html>

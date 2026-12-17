@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Fair Miles Motors</title>
+<meta name="description" content="Contact Fair Miles Motors, independent Mini specialists in Wembley, London, about buying a Mini, selling yours or finance.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Contact us | Fair Miles Motors">
+<meta property="og:description" content="Buying, selling or finance: send us a message and we'll get back to you the same working day.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="stylesheet" href="styles.css"><script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<section class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Contact us</nav>
+  <h1>Contact us.</h1>
+  <p class="lead">Buying a Mini, selling yours or asking about finance: send us a message and we'll get back to you the same working day.</p>
+</div></section>
+
+<section class="section cream contact-sec"><div class="wrap contact">
+  <form class="ask rv" aria-labelledby="askTitle" id="askForm" novalidate>
+    <div><h2 id="askTitle">Send a message</h2><p class="ask-sub">Tell us what you need and we'll get back to you the same working day.</p></div>
+    <fieldset class="chips"><legend>What is it about?</legend>
+      <label><input type="radio" name="topic" value="buy" checked><span>Buying a Mini</span></label>
+      <label><input type="radio" name="topic" value="reserve"><span>Reserving a Mini</span></label>
+      <label><input type="radio" name="topic" value="sell"><span>Selling my Mini</span></label>
+      <label><input type="radio" name="topic" value="finance"><span>Finance</span></label>
+      <label><input type="radio" name="topic" value="other"><span>Something else</span></label>
+    </fieldset>
+    <p class="fin-note" id="resNote" hidden>A <b id="resFee"></b> deposit holds the Mini for you and comes off the price when you buy. You pay it by card on Stripe's secure page after this step. <span class="todo">Add your refund terms here.</span></p>
+    <p class="fin-note" id="finNote" hidden>We don't provide finance ourselves. We pass your details to our finance broker, who gives you a quote and handles the application.</p>
+    <div class="field" id="carField"><label for="car">Which Mini? <small id="carOpt">(optional)</small></label><select id="car" aria-describedby="carErr"><option value="">Not sure yet</option></select><span class="err" id="carErr"></span></div>
+    <div class="two"><div class="field"><label for="nm">Name</label><input id="nm" autocomplete="name" aria-describedby="nmErr"><span class="err" id="nmErr"></span></div><div class="field"><label for="ph">Phone</label><input id="ph" autocomplete="tel" inputmode="tel" aria-describedby="phErr"><span class="err" id="phErr"></span></div></div>
+    <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" aria-describedby="emErr"><span class="err" id="emErr"></span></div>
+    <div class="field"><label for="msg">Message <small id="msgOpt" hidden>(optional)</small></label><textarea id="msg" rows="4" placeholder="I'd like to test drive the green Cooper S on Saturday." aria-describedby="msgErr"></textarea><span class="err" id="msgErr"></span></div>
+    <fieldset class="chips small"><legend>How should we reply?</legend>
+      <label><input type="radio" name="reply" value="call" checked><span>Call me</span></label>
+      <label><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label>
+      <label><input type="radio" name="reply" value="email"><span>Email</span></label>
+    </fieldset>
+    <div class="ask-foot"><button class="btn btn-amber" type="submit"><span id="sendTxt">Send message</span> <span id="a5"></span></button><small>We only use your details to answer this message.</small></div>
+    <p class="ok" id="askMsg" role="status"></p>
+  </form>
+  <aside class="rv" aria-label="Other ways to reach us">
+    <address class="addr">
+      <span class="big">Wembley, London</span>
+      <span class="lines">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Wembley+London" target="_blank" rel="noopener"><span id="i1"></span>Get directions</a>
+        <a id="telLink" href="tel:02000000000"><span id="i2"></span><span id="telTxt"></span></a>
+        <a href="mailto:sales@forestgatemotors.co.uk"><span id="i3"></span>sales@forestgatemotors.co.uk</a>
+      </span>
+      <dl class="hours"><dt>Monday to Saturday</dt><dd>10:00 to 18:00</dd><dt>Sunday</dt><dd>Closed</dd></dl>
+    </address>
+  </aside>
+</div></section>
+</main>
+<div id="bottom"></div>
+
+<script>
+ready.then(() => {
+  mount('contact');
+  const $ = id => document.getElementById(id);
+  $('a5').outerHTML = arrow;
+  $('i1').outerHTML = icon('pin'); $('i2').outerHTML = icon('phone'); $('i3').outerHTML = icon('mail');
+  $('telTxt').textContent = PHONE; $('telLink').href = TEL;
+  const need = (input, errId, ok, text) => { const bad = !ok(input.value.trim()); input.setAttribute('aria-invalid', bad); $(errId).textContent = bad ? text : ''; return !bad; };
+
+  /* contact form: the Mini picker only shows for "Buying a Mini"; email is required only if they want an email reply */
+  $('car').insertAdjacentHTML('beforeend', CARS.map(c => `<option>${esc(tag(c))} (${gbp(c.price)})</option>`).join(''));
+  const picked = n => document.querySelector(`input[name=${n}]:checked`).value;
+  const hints = { buy: "I'd like to test drive the green Cooper S on Saturday.", reserve: "I'd like to reserve this Mini and come to see it on Saturday.", sell: 'My Mini is a 2018 Cooper with 42,000 miles. What would you offer?', finance: "I'd like a finance quote on the red Clubman.", other: 'How can we help?' };
+  const topic = () => { const t = picked('topic'); $('carField').hidden = !['buy', 'reserve', 'finance'].includes(t); $('finNote').hidden = t !== 'finance'; $('resNote').hidden = t !== 'reserve'; $('msg').placeholder = hints[t];
+    $('carOpt').hidden = t === 'reserve'; $('msgOpt').hidden = t !== 'reserve';
+    $('sendTxt').textContent = t === 'reserve' ? `Continue to pay ${gbp(RESERVE.fee)}` : 'Send message'; };
+  $('resFee').textContent = gbp(RESERVE.fee);
+  document.querySelectorAll('input[name=topic]').forEach(r => r.addEventListener('change', topic)); topic();
+  $('askForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const res = picked('topic') === 'reserve', wantsEmail = res || picked('reply') === 'email', mail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    const checks = [
+      need($('nm'), 'nmErr', v => v.length > 1, 'Enter your name.'),
+      need($('ph'), 'phErr', v => /^[\d +()]{10,}$/.test(v), 'Enter a phone number we can reach you on.'),
+      need($('em'), 'emErr', mail, res ? 'Enter your email for the payment receipt.' : 'Enter your email address.'),
+      need($('msg'), 'msgErr', v => res || v.length > 4, 'Write a short message.'),
+      need($('car'), 'carErr', v => !res || v !== '', 'Choose the Mini you want to reserve.'),
+    ];
+    const ok = checks.every(Boolean);
+    if (!ok) { $('askMsg').textContent = ''; $('askForm').querySelector('[aria-invalid=true]').focus(); return; }
+    const t = picked('topic'), car = res ? CARS[$('car').selectedIndex - 1] : null, showsCar = !$('carField').hidden && $('car').value;
+    const data = { type: { buy: 'vehicle', reserve: 'vehicle', finance: 'finance', sell: 'part-exchange', other: 'general' }[t], name: $('nm').value, phone: $('ph').value.trim(), email: $('em').value.trim(),
+      lines: [`Topic: ${document.querySelector('input[name=topic]:checked + span').textContent}`, showsCar && `Mini: ${$('car').value}`, res && `Wants to reserve with a ${gbp(RESERVE.fee)} deposit`,
+        `Reply by: ${picked('reply')}`, $('msg').value.trim() && `Message: ${$('msg').value.trim()}`] };
+    deliver($('askForm'), $('askMsg'), data, res ? 'Thank you. Taking you to the payment step…' : 'Thank you. Your message is sent and we will get back to you the same working day.')
+      .then(sent => { if (sent) { if (car) location.href = reserveHref(car); else { r.checked = true; topic(); } } });
+  });
+  /* arriving from a car page: contact.html#buy, #sell, #finance or #other picks the topic */
+  const want = location.hash.slice(1), r = document.querySelector(`input[name=topic][value="${['buy', 'reserve', 'sell', 'finance', 'other'].includes(want) ? want : 'buy'}"]`);
+  if (want === 'sell') location.replace('sell.html');   /* selling has its own full form */
+  r.checked = true; topic();
+  /* arriving from "Finance this car" or "Book a test drive": pick that car in the list */
+  try { const id = sessionStorage.getItem('fmmCar'); const i = CARS.findIndex(c => String(c.id) === id); if (i >= 0) $('car').selectedIndex = i + 1; sessionStorage.removeItem('fmmCar'); } catch (e) {}
+  reveal();
+});
+</script>
+</body>
+</html>

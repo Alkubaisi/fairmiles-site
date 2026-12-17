@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Miles Motors | Independent Mini specialists in Wembley, London</title>
+<meta name="description" content="We sell one car: the Mini. Hatch, Convertible, Clubman, Countryman and Electric, each inspected, repaired and serviced in our own workshop before it goes on sale.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Fair Miles Motors: nothing but Minis">
+<meta property="og:description" content="Independent Mini specialists in Wembley, London. Every Mini is prepared in our own workshop before it goes on sale.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="preload" href="assets/mini/hero.jpg" as="image">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-img"><img src="assets/mini/hero.jpg" srcset="assets/mini/hero-sm.jpg 1200w, assets/mini/hero.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="A British Racing Green MINI Cooper S with a white roof on a cobbled London mews at dusk"><video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="wrap">
+    <h1 id="heroTitle"><span>Nothing</span><span>but</span><span class="amber">Minis.</span></h1>
+    <div class="hero-row">
+      <p class="lead">Independent Mini specialists in Wembley, London. Every Mini we sell is inspected, repaired and serviced in our own workshop before it goes on sale.</p>
+      <div class="ctas"><a class="btn btn-amber" href="stock.html"><span id="nCars">See our Minis</span><span id="a1"></span></a><a class="btn btn-ghost" href="#story">The Mini story</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<section class="section cream" id="why" aria-labelledby="whyTitle"><div class="wrap">
+  <div class="why">
+    <div class="rv">
+      <div class="eyebrow">Why only Minis</div>
+      <h2 id="whyTitle">One car.<br><em>Done properly.</em></h2>
+      <p class="lead">Most dealers sell a bit of everything. We sell one car and know it inside out: what each model is like to live with, where it wears, and what a good one feels like.</p>
+    </div>
+    <div class="roundel rv"><img src="assets/mini/detail.jpg" width="1000" height="750" alt="Close-up of a green Mini's round headlight and white bonnet stripe" loading="lazy"></div>
+  </div>
+  <ol class="reasons">
+    <li class="rv"><b>01</b><h3>We know them</h3><p>We work on Minis every day, so we know what to look for when we buy one and what to put right.</p></li>
+    <li class="rv"><b>02</b><h3>We fix them first</h3><p>Every Mini goes through our own workshop before it goes on sale. What needs doing gets done.</p></li>
+    <li class="rv"><b>03</b><h3>We have the right one</h3><p>Hatch, 5-door, Convertible, Clubman, Countryman or Electric, from the One to the John Cooper Works.</p></li>
+  </ol>
+</div></section>
+
+<section class="section" id="minis" aria-labelledby="minisTitle"><div class="wrap">
+  <div class="sec-head rv">
+    <div><div class="eyebrow">Our Minis</div><h2 id="minisTitle">Pick your Mini.</h2><p class="lead" id="minisLead">Six kinds of Mini, all in stock now.</p></div>
+    <a class="link" href="stock.html">See all of them <span id="a2"></span></a>
+  </div>
+  <div class="quiz rv" id="quiz" aria-labelledby="quizTitle">
+    <div class="quiz-q">
+      <h3 id="quizTitle">Not sure which Mini? <span class="amber">Three questions.</span></h3>
+      <fieldset class="chips small"><legend>Who's usually in the car?</legend>
+        <label><input type="radio" name="qWho" value="solo" checked><span>One or two of us</span></label>
+        <label><input type="radio" name="qWho" value="some"><span>People in the back sometimes</span></label>
+        <label><input type="radio" name="qWho" value="family"><span>Family, luggage or a dog</span></label>
+      </fieldset>
+      <fieldset class="chips small"><legend>Where do you drive most?</legend>
+        <label><input type="radio" name="qWhere" value="town" checked><span>Around town</span></label>
+        <label><input type="radio" name="qWhere" value="mix"><span>A bit of everything</span></label>
+        <label><input type="radio" name="qWhere" value="far"><span>Long motorway runs</span></label>
+      </fieldset>
+      <fieldset class="chips small"><legend>What's your budget?</legend>
+        <label><input type="radio" name="qMax" value="5000"><span>Up to £5,000</span></label>
+        <label><input type="radio" name="qMax" value="7500" checked><span>Up to £7,500</span></label>
+        <label><input type="radio" name="qMax" value="10000"><span>Up to £10,000</span></label>
+        <label><input type="radio" name="qMax" value="0"><span>No limit</span></label>
+      </fieldset>
+    </div>
+    <div class="quiz-a" id="quizOut" aria-live="polite"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid" id="latest"></div>
+  <div class="center"><a class="btn btn-ghost" href="stock.html"><span id="allBtn">See all Minis</span><span id="a3"></span></a></div>
+</div></section>
+
+<section class="section cream" id="workshop" aria-labelledby="shopTitle"><div class="wrap shop">
+  <div class="shop-pic rv">
+    <img src="assets/mini/workshop.jpg" width="1600" height="900" alt="A red Mini raised on a workshop lift with a technician working underneath" loading="lazy">
+    <div class="badge" aria-hidden="true">Fixed<b>first</b>then sold</div>
+  </div>
+  <div class="rv">
+    <div class="eyebrow">Our workshop</div>
+    <h2 id="shopTitle">Fixed before it's for sale.</h2>
+    <p class="lead">We don't sell a Mini and hope for the best. Each one goes through our own workshop first, and what we did is listed on the car's page.</p>
+    <ol class="steps">
+      <li><div><h3>Inspected by people who know Minis</h3><p>Engine, gearbox, suspension, brakes, electrics and bodywork.</p></div></li>
+      <li><div><h3>Everything we find is put right</h3><p>Worn parts are replaced and faults are repaired before the car is advertised.</p></div></li>
+      <li><div><h3>Serviced and MOT'd</h3><p>Any service that's due is done, and the car gets a fresh MOT when it needs one.</p></div></li>
+      <li><div><h3>Cleaned and road-tested</h3><p>A full valet, then a proper drive to check that it feels the way a Mini should.</p></div></li>
+    </ol>
+  </div>
+  <div class="after rv" id="warranty"><div><div class="eyebrow">After you drive away</div><h2>Looked after.</h2></div><ul id="afterList"></ul></div>
+</div></section>
+
+<section class="section story" id="story" aria-labelledby="storyTitle"><div class="wrap">
+  <div class="sec-head rv">
+    <div><div class="eyebrow">The Mini story</div><h2 id="storyTitle">Small car. <span class="amber">Big history.</span></h2><p class="lead">How a three-metre answer to a fuel crisis became the car people fall for.</p></div>
+    <div class="story-nav"><button class="round-btn" id="prev" aria-label="Earlier years" type="button"></button><button class="round-btn" id="next" aria-label="Later years" type="button"></button></div>
+  </div>
+  <div class="drive rv" id="drive">
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="road" id="road" role="group" aria-label="Pick a year">
+      <span class="car" id="roadCar" aria-hidden="true"><svg viewBox="0 0 96 48" width="96" height="48"><path d="M10 34V25c0-2 1-3 3-4l9-2 6-10c1-2 3-3 5-3h30c3 0 5 1 6 4l4 10 11 3c2 1 3 2 3 4v7z" fill="#F2A900"/><path d="M27 10c1-2 3-4 6-4h30c3 0 5 1 6 4z" fill="#fff"/><path d="M31 11h14v9H25zM49 11h15l4 9H49z" fill="#0A1730"/><rect x="5" y="31" width="86" height="4" rx="2" fill="#B9C4D9"/><circle cx="82" cy="27" r="2.5" fill="#fff"/><g class="wh"><circle cx="26" cy="36" r="8" fill="#060E1F" stroke="#fff" stroke-width="2"/><path d="M26 30v12M20 36h12" stroke="#B9C4D9" stroke-width="1.5"/></g><g class="wh"><circle cx="70" cy="36" r="8" fill="#060E1F" stroke="#fff" stroke-width="2"/><path d="M70 30v12M64 36h12" stroke="#B9C4D9" stroke-width="1.5"/></g></svg></span>
+    </div>
+  </div>
+  <p class="src">Tap a year, use the arrows, or swipe the picture. Main dates and figures are from BMW Group press material; check the "Did you know?" facts before going live. The pictures are illustrations, not archive photographs.</p>
+</div></section>
+
+<section class="section cream" id="reviews" aria-labelledby="revTitle"><div class="wrap">
+  <div class="praise">
+    <div class="score rv">
+      <div class="eyebrow">Reviews</div>
+      <h2 id="revTitle">What customers say.</h2>
+      <div class="score-box">
+        <b>4.9</b>
+        <div><span class="stars" aria-hidden="true">★★★★★</span><span>out of 5 on Google</span><small>Example figure. Your real rating and review count go here.</small></div>
+      </div>
+    </div>
+    <div class="quote rv" id="quote" role="region" aria-label="Customer reviews" aria-live="polite">
+      <svg class="mark" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><path d="M0 48V28C0 12 8 2 24 0v10c-7 2-10 7-10 14h12v24zm36 0V28C36 12 44 2 60 0v10c-7 2-10 7-10 14h12v24z" fill="currentColor"/></svg>
+      <div id="quoteBody"></div>
+      <div class="quote-nav"><div class="dots" id="qDots"></div><div><button class="round-btn dark" id="qPrev" type="button" aria-label="Previous review"></button><button class="round-btn dark" id="qNext" type="button" aria-label="Next review"></button></div></div>
+    </div>
+  </div>
+  <p class="rev-note">These are example reviews, written to show the layout. They are not from real customers. Replace them with real ones from Google or Auto Trader before the site goes live.</p>
+</div></section>
+
+<section class="section sell" id="sell" aria-labelledby="sellTitle"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Sell your Mini</div><h2 id="sellTitle">Selling a Mini? We want it.</h2><p class="lead">Minis are all we buy, so we know what yours is worth. Tell us about it and we'll come back with a price.</p></div>
+  <div class="rv sell-cta"><a class="btn btn-navy" href="sell.html">Sell your Mini <span id="a4"></span></a></div>
+</div></section>
+
+<section class="section faq-sec" id="faq" aria-labelledby="faqTitle"><div class="wrap faq-grid">
+  <div class="rv"><div class="eyebrow">Questions</div><h2 id="faqTitle">Asked a lot.</h2><p class="lead">Not here? <a class="link" href="contact.html">Ask us</a></p></div>
+  <div class="faq rv" id="faqList"></div>
+</div></section>
+
+<section class="section cream" id="visit" aria-labelledby="visitTitle"><div class="wrap visit">
+  <div class="rv">
+    <div class="eyebrow">Visit</div>
+    <h2 id="visitTitle">Come and sit in one.</h2>
+    <address class="addr">
+      <span class="big">Wembley, London</span>
+      <span class="lines">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Wembley+London" target="_blank" rel="noopener"><span id="i1"></span>Get directions</a>
+        <a id="telLink" href="tel:02000000000"><span id="i2"></span><span id="telTxt"></span></a>
+        <a href="mailto:sales@forestgatemotors.co.uk"><span id="i3"></span>sales@forestgatemotors.co.uk</a>
+      </span>
+      <dl class="hours"><dt>Monday to Saturday</dt><dd>10:00 to 18:00</dd><dt>Sunday</dt><dd>Closed</dd></dl>
+    </address>
+  </div>
+  <div class="ask ask-cta rv">
+    <h3>Got a question?</h3>
+    <p class="ask-sub">Buying, selling or finance: send us a message and we'll get back to you the same working day.</p>
+    <div class="ask-foot"><a class="btn btn-amber" href="contact.html">Contact us <span id="a5"></span></a><a class="btn btn-ghost" id="telBtn" href="tel:02000000000">Call us</a></div>
+  </div>
+</div></section>
+
+</main>
+<div id="bottom"></div>
+
+<script>
+ready.then(() => {
+  mount('home');
+  const $ = id => document.getElementById(id);
+  ['a1', 'a2', 'a3', 'a4', 'a5'].forEach(id => $(id).outerHTML = arrow);
+  $('i1').outerHTML = icon('pin'); $('i2').outerHTML = icon('phone'); $('i3').outerHTML = icon('mail');
+  $('prev').innerHTML = icon('back'); $('next').innerHTML = icon('arrow');
+  $('telTxt').textContent = PHONE; $('telLink').href = TEL;
+  $('nCars').textContent = CARS.length > 1 ? `See our ${CARS.length} Minis` : 'See our Minis'; $('allBtn').textContent = CARS.length > 1 ? `See all ${CARS.length} Minis` : 'See our Minis';
+  $('minisLead').textContent = CARS.length ? `${CARS.length} ${CARS.length === 1 ? 'Mini' : 'Minis'} in stock, from ${gbp(Math.min(...CARS.map(c => c.price)))}. Start with the shape you want.` : `Our stock list is being updated. Please call us on ${PHONE}.`;
+
+  /* hero video: a wide, still-camera Veo 3.1 clip in which the Mini's lamps glow and fade; played forwards then backwards so it loops.
+     hero.jpg is the clip's first frame, so the photo and the video match. To switch the video off, set HERO_CLIP to null.
+     Skipped for visitors who ask for reduced motion or data saving; if the browser refuses to play, the photo stays. */
+  const HERO_CLIP = { wide: 'assets/mini/hero.mp4', small: 'assets/mini/hero-sm.mp4' };
+  const hv = $('heroVid');
+  if (HERO_CLIP && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    hv.muted = true;
+    hv.src = matchMedia('(max-width: 760px)').matches ? HERO_CLIP.small : HERO_CLIP.wide;
+    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true });
+    const start = () => { const p = hv.play(); if (p) p.catch(() => {}); };
+    start(); addEventListener('pointerdown', start, { once: true });
+  }
+
+  const words = ['Hatch', 'Convertible', 'Clubman', 'Countryman', 'Electric', 'John Cooper Works', 'Cooper S', 'Only Minis'].map(w => `<i>${w}</i>`).join('');
+  $('marquee').innerHTML = words + words;
+
+  $('tiles').innerHTML = TYPES.map(t => {
+    const cars = CARS.filter(c => c.type === t.k); if (!cars.length) return '';
+    const c = cars.find(x => x.images.length) || cars[0];
+    return `<a class="tile rv" href="stock.html?type=${encodeURIComponent(t.k)}"><img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450" loading="lazy">
+      <div><small>${t.line}</small><b>${t.short}${arrow}</b><span>${cars.length} in stock · from ${gbp(Math.min(...cars.map(x => x.price)))}</span></div></a>`;
+  }).join('');
+  $('latest').innerHTML = CARS.slice(0, 6).map(card).join('');
+
+  $('afterList').innerHTML = AFTER.map(([h, p]) => `<li>${icon('shield')}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+  /* "which Mini?" helper: three answers score the six shapes; the budget rules out shapes with nothing in stock at that price */
+  const WHO = { solo: { 'Hatch 3-door': 3, Convertible: 2, Electric: 2 }, some: { 'Hatch 5-door': 3, Clubman: 2, Convertible: 1, 'Hatch 3-door': 1 }, family: { Countryman: 4, Clubman: 3, 'Hatch 5-door': 1 } };
+  const WHERE = { town: { Electric: 3, 'Hatch 3-door': 1, 'Hatch 5-door': 1 }, mix: { 'Hatch 3-door': 1, 'Hatch 5-door': 1, Clubman: 1, Convertible: 1 }, far: { Countryman: 2, Clubman: 2, 'Hatch 5-door': 1, Electric: -4 } };
+  const quiz = () => {
+    const v = n => document.querySelector(`input[name=${n}]:checked`).value, who = v('qWho'), where = v('qWhere'), max = +v('qMax');
+    const cheapest = cars => cars.slice().sort((a, b) => a.price - b.price)[0];
+    const ranked = TYPES.map(t => ({ t, all: CARS.filter(c => c.type === t.k), s: (WHO[who][t.k] || 0) + (WHERE[where][t.k] || 0) }))
+      .map(x => ({ ...x, cars: x.all.filter(c => !max || c.price <= max) })).filter(x => x.all.length).sort((a, b) => b.s - a.s);
+    if (!ranked.length) { $('quizOut').innerHTML = `<small>Our suggestion</small><b>Call us.</b><p>Our stock list is being updated. Please call us on ${PHONE}.</p>`; return; }
+    const best = ranked[0], link = (x, m) => `stock.html?type=${encodeURIComponent(x.t.k)}${m ? '&max=' + m : ''}`;
+    if (best.cars.length) {   /* the shape that fits is in stock within budget */
+      const c = cheapest(best.cars);
+      $('quizOut').innerHTML = `<img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
+        <a class="btn btn-amber" href="${link(best, max)}">See ${best.cars.length} in stock from ${gbp(c.price)} ${arrow}</a>`;
+    } else {                  /* it fits, but nothing at that budget: say so, and offer the closest shape that is */
+      const c = cheapest(best.all), alt2 = ranked.find(x => x.cars.length);
+      $('quizOut').innerHTML = `<img src="${esc(photo(c.images[0], 'w800'))}" alt="" width="800" height="450"><small>Our suggestion</small><b>The ${best.t.short}.</b><p>${best.t.about}</p>
+        <p class="over">Ours start at ${gbp(c.price)}, which is over your ${gbp(max)} budget.${alt2 ? ` Within budget, the closest is the <a href="${link(alt2, max)}">${alt2.t.short}, from ${gbp(cheapest(alt2.cars).price)}</a>.` : ''} Or <a href="stock.html#wanted">tell us to call you when one comes in</a>.</p>
+        <a class="btn btn-amber" href="${link(best)}">See the ${best.t.short} from ${gbp(c.price)} ${arrow}</a>`;
+    }
+  };
+  $('quiz').addEventListener('change', quiz); quiz();
+
+  /* the Mini story: picture chapters and text chapters */
+  const story = [
+    ['1959', 'h1959', 'A pale blue 1959 Mini on a terraced street', 'A small car for a fuel crisis', 'Alec Issigonis designs a car barely three metres long that seats four. It goes on sale on 26 August 1959 as the Austin Seven and the Morris Mini-Minor.', `It rode on tiny 10-inch wheels, and was sold under two names at once: the Austin Seven and the Morris Mini-Minor.`],
+    ['1961', 'h1961', 'A green 1961 Mini Cooper with a white roof outside a racing garage', 'The Mini Cooper', 'Racing-car builder John Cooper sees what the little car could do with more power. The Mini Cooper arrives, and the Cooper S follows.', `The first Cooper made 55 bhp. The standard Mini made 34.`],
+    ['1964', 'h1964', 'A red and white Mini Cooper S rally car sliding round a snowy mountain bend', 'Giant killer', 'A Mini Cooper S wins the Monte Carlo Rally against far bigger cars. Minis win it again in 1965 and 1967.', `The winning car wore number 37 and the registration 33 EJB, driven by Paddy Hopkirk.`],
+    ['1969', 'h1969', 'A red, a white and a blue Mini Cooper driving through an Italian arcade', 'Film star', 'The Italian Job puts a red, a white and a blue Mini Cooper on cinema screens, and the car becomes a star.', `The famous chase was filmed in Turin, with Michael Caine in the lead role.`],
+    ['2000', 'h2000', 'A red classic Mini Cooper with a white roof on a country lane at sunset', 'End of the original', 'The last classic Mini leaves the line in October 2000, after 41 years and about 5.3 million cars.', `The very last one was a red Cooper Sport. The final count was 5,387,862 cars.`],
+    ['2001', 'h2001', 'A red 2001 MINI Cooper with a white roof on a city street', 'The new MINI', 'On 26 April 2001 the first new-generation MINI rolls off the line in Oxford: bigger and safer, with the same face.', `The new car was more than half a metre longer than the original.`],
+    ['2020', 'h2020', 'A grey MINI Electric charging at the kerb on a London street', 'Plugged in', 'Production of the MINI Electric starts at Oxford, on the same line as the petrol cars.', `It makes 184 hp and reaches 62 mph in 7.3 seconds.`],
+    ['Now', '', 'Yours is next.', 'Find your Mini', `We sell the modern ones, each prepared in our own workshop. <a class="link" href="stock.html" style="margin-top:12px">See our Minis ${arrow}</a>`, ``],
+  ];
+  /* questions: SAMPLE answers written from what the site already says. Check each one before going live. */
+  const FAQ = [
+    ['Do you really only sell Minis?', 'Yes. Hatch, 5-door, Convertible, Clubman, Countryman and Electric. It is the only car we buy, prepare and sell.'],
+    ['What do you do to a Mini before it goes on sale?', 'It is inspected in our own workshop, anything we find is repaired, any service that is due is done, and it gets a new MOT if it has less than 6 months left. Then it is valeted and road-tested. The work is listed on each car\'s page.'],
+    ['What warranty do I get?', 'Every Mini comes with a 3 month parts and labour warranty.'],
+    ['Can I pay monthly?', 'Yes. We don\'t provide finance ourselves: we pass your details to our finance broker, who gives you a quote and handles the application. Use "Finance this car" on any car page.'],
+    ['Will you take my Mini in part exchange?', 'Yes. Tell us about it on the <a href="sell.html">Sell your Mini</a> page and choose "Part-exchange". We also buy Minis outright if you are not buying one from us.'],
+    ['Can I reserve a Mini?', 'Yes. Use "Reserve this Mini" on the car\'s page. A deposit paid by card holds the car for you and comes off the price when you buy.'],
+    ['Can I test drive first?', 'Of course. Book a test drive from the car\'s page or call us, and bring your driving licence.'],
+    ['You don\'t have the Mini I want. Now what?', 'Tell us what you are after on the <a href="stock.html#wanted">Our Minis</a> page, and we will tell you when one comes in.'],
+  ];
+  $('faqList').innerHTML = FAQ.map(([q, a], i) => `<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+
+  /* reviews: one large quote at a time. EXAMPLES ONLY, written to show the layout: replace with real reviews before going live. */
+  const REVIEWS = [
+    { from: 'Google', car: 'Bought a Cooper S', text: 'They showed me the list of everything the workshop had done before I even asked. The car drives like new, and nothing has needed doing since.' },
+    { from: 'Auto Trader', car: 'Bought a Countryman', text: 'We were not sure which Mini would fit two children and a dog. They let us try three and never once pushed the dearer one.' },
+    { from: 'Google', car: 'Part-exchanged a Clubman', text: 'A fair price for my old Mini and no games. The whole thing took one visit.' },
+    { from: 'Google', car: 'Bought a MINI Electric', text: 'My first electric car. They explained charging properly and checked the battery in front of me.' },
+  ];
+  let q = 0;
+  const showQ = i => {
+    q = (i + REVIEWS.length) % REVIEWS.length; const r = REVIEWS[q];
+    $('quoteBody').innerHTML = `<figure class="q"><blockquote>${esc(r.text)}</blockquote><figcaption><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span><b>Example customer</b> · ${esc(r.car)}</span><span class="via">Example review · ${r.from}</span></figcaption></figure>`;
+    $('qDots').innerHTML = REVIEWS.map((_, n) => `<i${n === q ? ' class="on"' : ''}></i>`).join('');
+  };
+  $('qPrev').innerHTML = icon('back'); $('qNext').innerHTML = icon('arrow');
+  $('qPrev').addEventListener('click', () => showQ(q - 1)); $('qNext').addEventListener('click', () => showQ(q + 1)); showQ(0);
+
+  /* "Drive through the years": one big chapter at a time; a little Mini drives along the road to the year you pick */
+  const stage = $('stage'), road = $('road'), rc = $('roadCar'); let at = 0;
+  road.insertAdjacentHTML('beforeend', story.map(([y], i) => `<button type="button" class="stop" data-i="${i}" style="left:${(i + .5) / story.length * 100}%"><i></i><span>${y}</span></button>`).join(''));
+  const go = (i, quiet) => {
+    i = Math.max(0, Math.min(story.length - 1, i)); const dir = i < at ? -1 : 1, moved = i !== at; at = i;
+    const [y, img, a, h, p, fact] = story[i];
+    stage.innerHTML = `<article class="scene ${dir < 0 ? 'from-l' : 'from-r'}${img ? '' : ' last'}">
+      <div class="shot">${img ? `<img src="assets/mini/${img}.jpg" width="1000" height="750" alt="${a}">` : `<div class="box">${a}</div>`}<div class="yr" aria-hidden="true">${y}</div></div>
+      <div class="txt"><small>${i + 1} of ${story.length}</small><h3><span class="vh">${y}: </span>${h}</h3><p>${p}</p>${fact ? `<div class="fact"><b>Did you know?</b>${fact}</div>` : ''}</div></article>`;
+    road.querySelectorAll('.stop').forEach((b, n) => { b.setAttribute('aria-pressed', n === i); b.classList.toggle('done', n < i); });
+    rc.style.left = (i + .5) / story.length * 100 + '%'; rc.classList.toggle('back', dir < 0 && moved);
+    if (moved) { rc.classList.add('go'); clearTimeout(go.t); go.t = setTimeout(() => rc.classList.remove('go', 'back'), 950); }
+    $('prev').disabled = i === 0; $('next').disabled = i === story.length - 1;
+    if (!quiet) story.slice(i + 1, i + 2).forEach(n => { if (n[1]) new Image().src = `assets/mini/${n[1]}.jpg`; });
+  };
+  road.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) go(+b.dataset.i); });
+  $('prev').addEventListener('click', () => go(at - 1)); $('next').addEventListener('click', () => go(at + 1));
+  $('drive').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(at + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(at - 1); e.preventDefault(); } });
+  let sx = null; stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(at + (e.clientX < sx ? 1 : -1)); sx = null; });
+  go(0, true);
+
+  const need = (input, errId, ok, text) => { const bad = !ok(input.value.trim()); input.setAttribute('aria-invalid', bad); $(errId).textContent = bad ? text : ''; return !bad; };
+  $('telBtn').href = TEL;
+  reveal();
+});
+</script>
+</body>
+</html>

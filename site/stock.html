@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used Minis for sale in Wembley, London | Fair Miles Motors</title>
+<meta name="description" content="Every Mini we have for sale: Hatch, 5-door, Convertible, Clubman, Countryman and Electric. Each one is prepared in our own workshop before it goes on sale.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Used Minis for sale | Fair Miles Motors">
+<meta property="og:description" content="Nothing but Minis, each prepared in our own workshop.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="stylesheet" href="styles.css"><script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<section class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Our Minis</nav>
+  <h1>Our Minis.</h1>
+  <p class="lead" id="typeLine">Every one has been through our workshop. Pick a shape to narrow it down.</p>
+  <div class="pills" id="pills" role="group" aria-label="Kind of Mini"></div>
+</div></section>
+
+<div class="wrap stock">
+  <div class="toolbar">
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="field"><label for="fFuel">Fuel</label><select id="fFuel"><option value="">Any fuel</option><option>Petrol</option><option>Diesel</option><option>Electric</option></select></div>
+    <div class="field"><label for="fGear">Gearbox</label><select id="fGear"><option value="">Any gearbox</option><option>Manual</option><option>Automatic</option></select></div>
+    <div class="field"><label for="fMax">Max price</label><select id="fMax"><option value="">Any price</option><option value="5000">£5,000</option><option value="7500">£7,500</option><option value="10000">£10,000</option><option value="15000">£15,000</option></select></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="yr">Newest first</option><option value="ml">Lowest mileage</option></select></div>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+
+<section class="section cream" aria-labelledby="soldTitle"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Recently sold</div><h2 id="soldTitle">Gone to new homes.</h2></div></div>
+  <div class="sold" id="sold"></div>
+
+  <div class="wanted" id="wanted">
+    <div><div class="eyebrow">Missed it?</div><h2>Tell me when one comes in.</h2><p class="lead">Say what you're after. When a Mini like it has been through our workshop, you hear before it is advertised.</p></div>
+    <form class="ask" id="wantForm" novalidate aria-label="Tell me when a Mini comes in">
+      <div class="two">
+        <div class="field"><label for="wShape">Shape</label><select id="wShape"><option value="">Any shape</option></select></div>
+        <div class="field"><label for="wMax">Budget up to</label><select id="wMax"><option value="">Any price</option><option>£5,000</option><option>£7,500</option><option>£10,000</option><option>£15,000</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="wGear">Gearbox</label><select id="wGear"><option>Either</option><option>Manual</option><option>Automatic</option></select></div>
+        <div class="field"><label for="wNote">Anything else? <small>(optional)</small></label><input id="wNote" placeholder="e.g. Cooper S, green, heated seats"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="wName">Name</label><input id="wName" autocomplete="name" aria-describedby="wNameErr"><span class="err" id="wNameErr"></span></div>
+        <div class="field"><label for="wPhone">Phone</label><input id="wPhone" autocomplete="tel" inputmode="tel" aria-describedby="wPhoneErr"><span class="err" id="wPhoneErr"></span></div>
+      </div>
+      <div class="field"><label for="wEmail">Email</label><input id="wEmail" type="email" autocomplete="email" inputmode="email" aria-describedby="wEmailErr"><span class="err" id="wEmailErr"></span></div>
+      <div class="ask-foot"><button class="btn btn-amber" type="submit">Tell me first</button><small>We only use your details to tell you about a matching Mini.</small></div>
+      <p class="ok" id="wantMsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+<div class="cmp-bar" id="cmpBar" hidden><span id="cmpTxt" aria-live="polite"></span><a class="btn btn-amber" id="cmpGo" href="compare.html">Compare</a><button class="btn btn-ghost" type="button" id="cmpClear">Clear</button></div>
+<div id="bottom"></div>
+<script>
+ready.then(() => {
+  mount('stock');
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let type = TYPES.some(t => t.k === q.get('type')) ? q.get('type') : '';
+  for (const [k, id] of [['fuel', 'fFuel'], ['gear', 'fGear'], ['max', 'fMax'], ['sort', 'sort']]) if (q.get(k)) $(id).value = q.get(k);
+  const n = k => CARS.filter(c => !k || c.type === k).length;
+  $('pills').innerHTML = [{ k: '', short: 'All Minis' }, ...TYPES].filter(t => n(t.k)).map(t => `<button class="pill" type="button" data-k="${t.k}">${t.short} <small>${n(t.k)}</small></button>`).join('');
+  const sorts = { pl: (a, b) => a.price - b.price, ph: (a, b) => b.price - a.price, yr: (a, b) => b.year - a.year || a.miles - b.miles, ml: (a, b) => a.miles - b.miles };
+  /* compare: tick two Minis, then open them side by side */
+  let picks = [];
+  const bar = () => {
+    $('cmpBar').hidden = !picks.length;
+    $('cmpTxt').textContent = picks.length === 2 ? picks.map(i => { const c = CARS.find(c => c.id === i); return [c.colour, c.model, c.type].filter(Boolean).join(' '); }).join(' and ') : 'Pick one more Mini to compare';
+    $('cmpGo').href = 'compare.html?ids=' + picks.join(','); $('cmpGo').classList.toggle('off', picks.length < 2); $('cmpGo').setAttribute('aria-disabled', picks.length < 2);
+  };
+  $('list').addEventListener('change', e => {
+    const b = e.target.closest('.cmp input'); if (!b) return; const id = +b.dataset.id;
+    if (b.checked) { picks.push(id); if (picks.length > 2) { const out = picks.shift(); const o = document.querySelector(`.cmp input[data-id="${out}"]`); if (o) o.checked = false; } } else picks = picks.filter(x => x !== id);
+    bar();
+  });
+  $('cmpGo').addEventListener('click', e => { if (picks.length < 2) e.preventDefault(); });
+  $('cmpClear').addEventListener('click', () => { picks = []; document.querySelectorAll('.cmp input').forEach(i => i.checked = false); bar(); });
+
+  $('sold').innerHTML = SOLD.map(c => `<figure><div class="pic"><img src="${esc(photo(c.images[0], 'w800'))}" width="800" height="450" alt="${esc(alt(c))}" loading="lazy"><span>Sold</span></div><figcaption><b>${esc(name(c))}</b>${esc([c.year, c.type, c.colour].filter(Boolean).join(' · '))}</figcaption></figure>`).join('');
+  if (!SOLD.length) $('soldTitle').closest('.sec-head').hidden = true;
+  $('wShape').insertAdjacentHTML('beforeend', TYPES.map(t => `<option>${t.k}</option>`).join(''));
+  if (type) $('wShape').value = type;
+  const need = (input, errId, ok, text) => { const bad = !ok(input.value.trim()); input.setAttribute('aria-invalid', bad); $(errId).textContent = bad ? text : ''; return !bad; };
+  $('wantForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = [need($('wName'), 'wNameErr', v => v.length > 1, 'Enter your name.'), need($('wPhone'), 'wPhoneErr', v => /^[\d +()]{10,}$/.test(v), 'Enter a phone number we can reach you on.'), need($('wEmail'), 'wEmailErr', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'Enter your email address.')].every(Boolean);
+    if (!ok) { $('wantMsg').textContent = ''; $('wantForm').querySelector('[aria-invalid=true]').focus(); return; }
+    deliver($('wantForm'), $('wantMsg'), { type: 'vehicle', name: $('wName').value, phone: $('wPhone').value.trim(), email: $('wEmail').value.trim(),
+      lines: ['Wants to hear first about a matching Mini', `Shape: ${$('wShape').value || 'Any'}`, `Budget up to: ${$('wMax').value || 'Any price'}`, `Gearbox: ${$('wGear').value}`, $('wNote').value.trim() && `Notes: ${$('wNote').value.trim()}`] },
+      'Thank you. We will tell you first when a matching Mini arrives.');
+  });
+
+  const render = () => {
+    const f = { fuel: $('fFuel').value, gear: $('fGear').value, max: +$('fMax').value };
+    const cars = CARS.filter(c => (!type || c.type === type) && (!f.fuel || c.fuel === f.fuel) && (!f.gear || c.gear === f.gear) && (!f.max || c.price <= f.max)).sort(sorts[$('sort').value] || sorts.pl);
+    document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.k === type));
+    const t = TYPES.find(x => x.k === type);
+    $('typeLine').textContent = t ? t.about : 'Every one has been through our workshop. Pick a shape to narrow it down.';
+    $('count').textContent = `${cars.length} ${cars.length === 1 ? 'Mini' : 'Minis'}`;
+    $('list').innerHTML = cars.length ? cars.map(c => `<div class="cmp-wrap">${card(c)}<label class="cmp"><input type="checkbox" data-id="${c.id}"${picks.includes(c.id) ? ' checked' : ''}><span>Compare</span></label></div>`).join('')
+      : '<div class="empty"><b>No Minis match that.</b><span>Try another shape or a higher price, or ask us to tell you when one comes in.</span><div class="empty-btns"><button class="btn btn-ghost" type="button" id="clear">Show all Minis</button><a class="btn btn-amber" href="#wanted">Tell me when one comes in</a></div></div>';
+    const cl = $('clear'); if (cl) cl.addEventListener('click', () => { type = ''; ['fFuel', 'fGear', 'fMax'].forEach(i => $(i).value = ''); render(); });
+    document.querySelectorAll('#list .rv').forEach(e => e.classList.add('in'));
+  };
+  $('pills').addEventListener('click', e => { const b = e.target.closest('.pill'); if (b) { type = b.dataset.k; render(); } });
+  document.querySelectorAll('.toolbar select').forEach(s => s.addEventListener('change', render));
+  render();
+});
+</script>
+</body>
+</html>

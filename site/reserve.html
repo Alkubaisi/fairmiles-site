@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a Mini | Fair Miles Motors</title>
+<meta name="description" content="Reserve a Mini at Fair Miles Motors with a card deposit.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fair Miles Motors">
+<meta property="og:title" content="Reserve a Mini | Fair Miles Motors">
+<meta property="og:description" content="A card deposit holds the Mini for you.">
+<meta property="og:image" content="assets/mini/hero-sm.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060E1F">
+<link rel="stylesheet" href="styles.css"><script src="app.js"></script>
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="wrap" id="main"></div>
+</main>
+<div id="bottom"></div>
+<script>
+ready.then(() => {
+  mount('stock');
+  const $ = id => document.getElementById(id);
+  const id = +new URLSearchParams(location.search).get('id') || 1;
+  const c = CARS.find(x => x.id === id);
+  if (!c) { $('main').innerHTML = noCar(); reveal(); return; }
+  const full = `${c.year} ${name(c)}`;
+  document.title = `Reserve the ${full} | Fair Miles Motors`;
+  $('main').innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin:28px 0 0"><a href="index.html">Home</a> / <a href="stock.html">Our Minis</a> / <a href="car.html?id=${c.id}">${esc(name(c))}</a> / Reserve</nav>
+    <div class="pay">
+      <div class="pay-car">${pic(c, true)}
+        <div><div class="eyebrow">${esc(c.type)} · ${c.year}</div><h1>Reserve this Mini.</h1>
+        <p class="sub">${esc([name(c), c.colour, `${num(c.miles)} miles`].filter(Boolean).join(' · '))}</p></div>
+      </div>
+      <div class="pay-box">
+        <h2>Your deposit</h2>
+        <dl><div><dt>Price of the Mini</dt><dd>${gbp(c.price)}</dd></div>
+          <div class="due"><dt>Deposit to pay now</dt><dd>${gbp(RESERVE.fee)}</dd></div>
+          <div><dt>Left to pay when you collect</dt><dd>${gbp(c.price - RESERVE.fee)}</dd></div></dl>
+        <ul class="pay-ticks"><li>${icon('tick')}We take the Mini off sale for you</li><li>${icon('tick')}The deposit comes off the price</li><li>${icon('tick')}Paid by card on Stripe's secure page</li></ul>
+        <button class="btn btn-amber" id="payBtn" type="button">Pay ${gbp(RESERVE.fee)} with card ${arrow}</button>
+        <p class="pay-msg" id="payMsg" role="status"></p>
+        <p class="pay-small">Add how long you hold the car and your refund terms here.</p>
+      </div>
+    </div>`;
+  $('payBtn').addEventListener('click', () => {
+    if (RESERVE.stripeLink) { location.href = reserveHref(c); return; }
+    $('payMsg').textContent = `Card payment is not switched on yet and no payment was taken. Please call us on ${PHONE} to reserve this Mini.`;
+  });
+  reveal();
+});
+</script>
+</body>
+</html>
