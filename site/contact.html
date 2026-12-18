@@ -94,7 +94,7 @@ ready.then(() => {
     const data = { topic: t, name: $('nm').value, phone: $('ph').value.trim(), email: $('em').value.trim(), reply: picked('reply'), car: carInfo(chosen), message: $('msg').value.trim(),
       rows: res ? [['Deposit', gbp(RESERVE.fee)], ['Left to pay on collection', gbp(chosen.price - RESERVE.fee)], ['Payment', RESERVE.stripeLink ? 'Sent to Stripe to pay by card' : 'Card payment is not switched on: call them to take the deposit']] : [] };
     deliver($('askForm'), $('askMsg'), data, res ? 'Thank you. Taking you to the payment step…' : 'Thank you. Your message is sent and we will get back to you the same working day.')
-      .then(sent => { if (sent) { if (car) location.href = reserveHref(car); else { r.checked = true; topic(); } } });
+      .then(sent => { if (sent) { if (car) location.href = RESERVE.stripeLink ? stripeHref(car) : reserveHref(car); else { r.checked = true; topic(); } } });
   });
   /* arriving from a car page: contact.html#buy, #sell, #finance or #other picks the topic */
   const want = location.hash.slice(1), r = document.querySelector(`input[name=topic][value="${['buy', 'reserve', 'sell', 'finance', 'other'].includes(want) ? want : 'buy'}"]`);

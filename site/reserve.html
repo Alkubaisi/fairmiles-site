@@ -46,7 +46,7 @@ ready.then(() => {
       </div>
     </div>`;
   $('payBtn').addEventListener('click', () => {
-    if (RESERVE.stripeLink) { location.href = reserveHref(c); return; }
+    if (RESERVE.stripeLink) { location.href = stripeHref(c); return; }
     $('payMsg').textContent = `Card payment is not switched on yet and no payment was taken. Please call us on ${PHONE} to reserve this Mini.`;
   });
   reveal();
