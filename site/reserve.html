@@ -43,6 +43,7 @@ ready.then(() => {
         <button class="btn btn-amber" id="payBtn" type="button">Pay ${gbp(RESERVE.fee)} with card ${arrow}</button>
         <p class="pay-msg" id="payMsg" role="status"></p>
         <p class="pay-small">${RESERVE_TERMS}</p>
+        ${STRIPE_TEST ? `<p class="pay-msg" style="display:block">TEST MODE: this opens Stripe's test checkout. Use card 4242 4242 4242 4242, any future date and any 3 digits. No real money is taken.</p>` : ''}
       </div>
     </div>`;
   $('payBtn').addEventListener('click', () => {

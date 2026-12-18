@@ -49,7 +49,9 @@ const EMAIL = 'sales@forestgatemotors.co.uk';
 const TEL = 'tel:' + PHONE.replace(/\s/g, '');
 /* Reserving a Mini. fee is the deposit in pounds. stripeLink is the Stripe Payment Link (FGMOTORS account). Notes from before it was set:
    (https://buy.stripe.com/...) and the reserve form sends the buyer there to pay, with the car's id as client_reference_id. */
-const RESERVE = { fee: 250, holdDays: 7, stripeLink: 'https://buy.stripe.com/dRm28q7qodKi7QOcw78Ra00' };
+const RESERVE = { fee: 250, holdDays: 7, stripeLink: 'https://buy.stripe.com/dRm28q7qodKi7QOcw78Ra00', testLink: 'https://buy.stripe.com/test_dRm28q7qodKi7QOcw78Ra00' };
+/* Add ?stripe=test to the reserve page address to pay with Stripe's test cards (4242 4242 4242 4242). No real money moves. */
+const STRIPE_TEST = new URLSearchParams(location.search).get('stripe') === 'test';
 /* the reserve terms, shown wherever a deposit is mentioned */
 const RESERVE_TERMS = `We hold the Mini for ${RESERVE.holdDays} days. The £${RESERVE.fee} comes off the price when you buy. The deposit is refunded if the car is not as described or is faulty.`;
 /* where "Reserve this Mini" goes: straight to Stripe once the link is set; until then, a page that shows the payment step */
@@ -79,7 +81,7 @@ const deliver = (form, msgEl, data, okText) => {
 /* "Reserve this Mini" always opens our reserve page first, so the customer sees the car, the deposit and the terms before paying. */
 const reserveHref = c => `reserve.html?id=${c.id}`;
 /* Stripe's checkout for one car. The reference is shown on the payment in Stripe, so you can see which Mini it is for, e.g. mini-5_2010_Cooper-S_Clubman */
-const stripeHref = c => `${RESERVE.stripeLink}?client_reference_id=${encodeURIComponent(`mini-${c.id}_${c.year}_${c.model}_${c.type}`.replace(/\s+/g, '-').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 120))}`;
+const stripeHref = c => `${STRIPE_TEST ? RESERVE.testLink : RESERVE.stripeLink}?client_reference_id=${encodeURIComponent(`mini-${c.id}_${c.year}_${c.model}_${c.type}`.replace(/\s+/g, '-').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 120))}`;
 const WHATSAPP = '447747733410';
 const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 /* what every Mini comes with after the sale */
