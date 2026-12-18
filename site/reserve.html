@@ -39,10 +39,10 @@ ready.then(() => {
         <dl><div><dt>Price of the Mini</dt><dd>${gbp(c.price)}</dd></div>
           <div class="due"><dt>Deposit to pay now</dt><dd>${gbp(RESERVE.fee)}</dd></div>
           <div><dt>Left to pay when you collect</dt><dd>${gbp(c.price - RESERVE.fee)}</dd></div></dl>
-        <ul class="pay-ticks"><li>${icon('tick')}We take the Mini off sale for you</li><li>${icon('tick')}The deposit comes off the price</li><li>${icon('tick')}Paid by card on Stripe's secure page</li></ul>
+        <ul class="pay-ticks"><li>${icon('tick')}We hold the Mini for you for ${RESERVE.holdDays} days</li><li>${icon('tick')}The deposit comes off the price</li><li>${icon('tick')}Paid by card on Stripe's secure page</li></ul>
         <button class="btn btn-amber" id="payBtn" type="button">Pay ${gbp(RESERVE.fee)} with card ${arrow}</button>
         <p class="pay-msg" id="payMsg" role="status"></p>
-        <p class="pay-small">Add how long you hold the car and your refund terms here.</p>
+        <p class="pay-small">${RESERVE_TERMS}</p>
       </div>
     </div>`;
   $('payBtn').addEventListener('click', () => {

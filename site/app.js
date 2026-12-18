@@ -49,7 +49,9 @@ const EMAIL = 'sales@forestgatemotors.co.uk';
 const TEL = 'tel:' + PHONE.replace(/\s/g, '');
 /* Reserving a Mini. fee is the deposit in pounds. stripeLink is empty for now: paste your Stripe Payment Link here
    (https://buy.stripe.com/...) and the reserve form sends the buyer there to pay, with the car's id as client_reference_id. */
-const RESERVE = { fee: 250, stripeLink: '' };
+const RESERVE = { fee: 250, holdDays: 7, stripeLink: '' };
+/* the reserve terms, shown wherever a deposit is mentioned */
+const RESERVE_TERMS = `We hold the Mini for ${RESERVE.holdDays} days. The £${RESERVE.fee} comes off the price when you buy. The deposit is refunded if the car is not as described or is faulty.`;
 /* where "Reserve this Mini" goes: straight to Stripe once the link is set; until then, a page that shows the payment step */
 /* Enquiry forms. Every form posts its details to /api/fairmiles-enquiry on the server, which emails them in the
    Fair Miles design. If that service is not there yet (404), the same details go to the older /api/contact as plain text. */
